@@ -1,0 +1,16 @@
+@theme {
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI",
+    sans-serif;
+
+  /* Resume brand colors */
+  --color-brand-white: #ffffff;
+  --color-brand-red: #dc0000;
+  --color-brand-cyan: #00aeef;
+}
+
+:root {
+  --resume-white: #ffffff;
+  --resume-red: #dc0000;
+  --resume-cyan: #00aeef;
+}
