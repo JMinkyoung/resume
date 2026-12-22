@@ -1,38 +1,20 @@
-# Resume (React + TypeScript + Tailwind + Pretendard)
+# 좌민경 프론트엔드 포트폴리오
 
-GitHub Pages 배포를 전제로 세팅된 이력서 프로젝트입니다.
+React, TypeScript, Vite, Tailwind CSS를 사용합니다.
 
-## 포함된 설정
-
-- React + TypeScript + Vite
-- Tailwind CSS (`@tailwindcss/vite`)
-- Pretendard 폰트 기본 적용 (`src/index.css`)
-- GitHub Pages 배포 설정
-  - `vite.config.ts`의 `base: '/resume/'`
-  - `npm run deploy` (`gh-pages` 사용)
-  - `.github/workflows/deploy.yml` (main push 시 자동 배포)
-
-## 로컬 실행
-
-```bash
-npm install
+```sh
+npm ci
 npm run dev
-```
-
-## 빌드
-
-```bash
 npm run build
+npm run lint
+npm run preview
 ```
 
-## GitHub Pages 배포
+GitHub Pages는 기존 GitHub Actions 워크플로에서 main 브랜치에 푸시할 때 `dist`를 배포합니다. Vite의 기본 경로는 `/resume/`입니다. 프로젝트 상세와 웹 이력서는 해시 경로를 사용하므로 링크를 직접 열거나 새로고침해도 GitHub Pages에서 같은 HTML을 제공합니다.
 
-1. `package.json`의 `homepage`에서 `<YOUR_GITHUB_USERNAME>`를 실제 계정으로 변경
-2. 저장소 이름이 `resume`이 아니면 `vite.config.ts`의 `base`도 함께 변경
-3. 아래 둘 중 하나로 배포
+## 콘텐츠 편집
 
-```bash
-npm run deploy
-```
-
-또는 `main` 브랜치에 push하면 GitHub Actions가 자동으로 배포합니다.
+- `src/data/profile.ts`에서 프로필과 재직 시작월을 관리합니다. 경력은 시작월을 포함해 월 단위로 계산하며 홈과 이력서에서 공통으로 사용합니다.
+- `src/data/projects.ts`에서 프로젝트 상세와 Pocamera 이미지 파일명, 선택적인 `appStoreUrl`을 관리합니다. 날짜나 검증 방식, 제약 조건, 개선점 등 확인이 필요한 항목은 자료를 확보한 뒤 추가합니다. 비어 있는 상세 항목은 화면에서 생략됩니다.
+- `src/data/experience.ts`, `src/data/skills.ts`, `src/data/links.ts`에서 추가 경력과 기술, 연락처를 관리합니다.
+- Pocamera 실화면은 `public/images/pocamera/`에 데이터에 등록된 파일명으로 추가합니다. 약 390 × 844 비율의 WebP를 권장합니다. 파일 추가 후 개발 서버를 재시작하거나 새로 빌드하면 카드와 갤러리에 반영됩니다. 첫 번째 항목이 카드에도 사용됩니다.

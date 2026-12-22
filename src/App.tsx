@@ -1,258 +1,350 @@
-import type { ReactNode } from "react";
-import AccentUnderline from "./components/AccentUnderline";
-import ProjectItem, { type ProjectItemData } from "./components/ProjectItem";
+import { useEffect, useState } from 'react'
+import { PhoneImage } from './components/PhoneImage'
+import { moveCard, resetCard } from './components/cardMotion'
+import { ProjectVisual } from './components/ProjectVisual'
+import { experience } from './data/experience'
+import { links } from './data/links'
+import { careerDuration, profile } from './data/profile'
+import { pocamera, pocameraImages, projects, type Project } from './data/projects'
+import { skills } from './data/skills'
 
-type ResumeSectionProps = {
-  title?: string;
-  first?: boolean;
-  children: ReactNode;
-};
+const navItems = [
+  { id: 'top', label: '홈', icon: '⌂' },
+  { id: 'work', label: '프로젝트', icon: '▤' },
+  { id: 'skills', label: '기술', icon: '✦' },
+  { id: 'contact', label: '연락처', icon: '↗' },
+]
 
-type SkillGroup = {
-  title: string;
-  items: string[];
-};
-
-const skillGroups: SkillGroup[] = [
-  {
-    title: "JavaScript",
-    items: [
-      "React/TypeScript 기반으로 권한·학습·운영 등 핵심 비즈니스 기능을 설계하고 고도화한 경험이 있습니다.",
-      "Redux, React Query, Zustand를 상황에 맞게 선택해 데이터·상태 관리 구조를 구축하고 운영했습니다.",
-      "복잡한 도메인 요구사항을 구조화해 유지보수 가능한 프론트엔드 아키텍처로 구현하는 데 익숙합니다.",
-    ],
-  },
-  {
-    title: "React",
-    items: [
-      "대규모 학습 서비스와 백오피스에서 React 기반 신규 기능 개발 및 유지보수를 담당했습니다.",
-      "공통 컴포넌트와 API 구조를 정비해 신규 기능 개발 소요 시간을 약 33% 단축했습니다.",
-      "운영 요구사항 변화에 맞춰 UI/UX를 지속적으로 개선하며 서비스 품질과 개발 생산성을 함께 높였습니다.",
-    ],
-  },
-  {
-    title: "Flutter",
-    items: [
-      "글로벌 서비스 준비 과정에서 Flutter 기반 앱 개발을 병행하며 웹 중심 서비스의 앱 전환을 수행했습니다.",
-      "기존 웹 기반 학습 서비스를 Flutter로 재개발하며 오프라인 학습이 가능한 구조로 개선했습니다.",
-      "앱 전환 과정에서 발생한 기술 이슈를 해결하며 안드로이드 환경에 맞는 구조로 안정화했습니다.",
-    ],
-  },
-  {
-    title: "Monitoring & Stability",
-    items: [
-      "Sentry, Google Analytics, Firebase Crashlytics 기반 모니터링으로 장애를 조기에 감지하고 대응했습니다.",
-      "접근 불가능한 파일 참조 등 런타임 에러를 분석·수정해 치명적 에러 발생 빈도를 약 20% 감소시켰습니다.",
-      "핵심 사용자 여정 중심으로 문제를 우선순위화해 서비스 신뢰성을 지속적으로 개선했습니다.",
-    ],
-  },
-  {
-    title: "Globalization",
-    items: [
-      "글로벌 학습 서비스 런칭 과정에서 다국어 지원 및 현지화 기능 개발을 담당했습니다.",
-      "현지 직원과 국내 직원이 함께 사용하는 운영 흐름을 고려해 기능을 설계하고 개선했습니다.",
-      "글로벌 서비스 확장 구간에서 신규 기능 개발과 안정화 작업을 병행했습니다.",
-    ],
-  },
-  {
-    title: "Deployment & Release",
-    items: [
-      "AWS Amplify 기반 프론트엔드 배포를 직접 운영하고 서비스 릴리즈를 관리했습니다.",
-      "운영/스테이징 환경 분리와 브랜치 전략을 통해 QA 및 기획 검증 프로세스를 안정화했습니다.",
-      "배포 파이프라인과 운영 환경을 정비해 변경 사항을 더 안전하게 반영할 수 있는 구조를 만들었습니다.",
-    ],
-  },
-];
-
-const workProjects: ProjectItemData[] = [
-  {
-    title: "윙크 글로벌 서비스 개발",
-    period: "2022.05 - 진행 중",
-    summary:
-      "유아 대상 글로벌 학습 서비스와 교사·임직원용 백오피스 전반의 프론트엔드 개발을 담당했습니다.",
-    techStack:
-      "React, TypeScript, React Query, Tailwind CSS, AWS Amplify, Flutter",
-    highlights: [
-      "2025년 8월 기준 누적 회원 53,000명, 유료회원 3,500명 규모 서비스 확장에 기여했습니다.",
-      "다국어 지원 및 현지화 기능을 구현해 국내/현지 운영 인력이 함께 사용하는 업무 흐름을 지원했습니다.",
-      "AWS Amplify 기반 배포 환경을 운영하고, 운영/스테이징 분리로 QA·기획 검증 프로세스를 안정화했습니다.",
-      "Sentry·Google Analytics·Firebase Crashlytics 모니터링으로 런타임 에러를 분석·수정해 안정성을 개선했습니다.",
-      "웹 기반 학습 서비스를 Flutter 앱으로 전환하며 오프라인 학습이 가능한 구조를 구축했습니다.",
-    ],
-  },
-  {
-    title: "윙크 프리미엄 상품 독서 수업 개발",
-    period: "2023.11 - 2024.01",
-    summary:
-      "학생과 선생님이 동일한 책 콘텐츠를 보며 실시간으로 수업할 수 있는 신규 기능을 개발했습니다.",
-    techStack: "React, TypeScript, Socket",
-    highlights: [
-      "소켓 기반 양방향 동기화로 페이지 전환·진행 상태·인터랙션을 실시간 반영했습니다.",
-      "연결 지연·끊김 상황을 고려한 재연결 및 상태 복구 로직으로 수업 중단을 최소화했습니다.",
-      "실시간 통신 환경에서 수업 흐름이 끊기지 않도록 방어 로직을 설계해 안정성을 높였습니다.",
-    ],
-  },
-  {
-    title: "윙크 서비스에서 캐츠 서비스 전환 기능 개발",
-    period: "2023.03 - 2023.05",
-    summary:
-      "기존 회원이 신규 서비스로 혼란 없이 이동할 수 있도록 전환 플로우와 관리 기능을 구현했습니다.",
-    techStack: "React, TypeScript",
-    highlights: [
-      "전환 대상 회원 관리 기능을 개발해 운영팀이 전환 상태를 효율적으로 추적하도록 지원했습니다.",
-      "비정상 회원 상태와 전환 실패 케이스 방어 로직을 구현해 전환 성공률 13%를 유지했습니다.",
-      "서비스 연속성을 고려한 UI/UX 설계로 전환 과정의 사용자 이탈을 줄였습니다.",
-    ],
-  },
-  {
-    title: "윙크 서비스 결제 중복 쿠폰 기능 개발",
-    period: "2022.08 - 2022.09",
-    summary:
-      "기존 단일 쿠폰 구조를 확장해 결제 시 사용자가 중복 쿠폰을 적용할 수 있는 기능을 개발했습니다.",
-    techStack: "React, TypeScript",
-    highlights: [
-      "쿠폰 조합별 우선순위·유효성 검증·중복 사용 제한 등 복잡한 시나리오를 고려한 로직을 구현했습니다.",
-      "결제 플로우에 안정적으로 통합해 오류 가능성을 줄이고 사용성을 개선했습니다.",
-      "어드민에 중복 쿠폰 배포 기능을 추가해 운영 편의성과 업무 효율을 높였습니다.",
-    ],
-  },
-  {
-    title: "윙크 서비스 및 어드민 유지보수/신규 개발",
-    period: "2022.05 - 진행 중",
-    summary:
-      "고객 서비스와 사내 어드민 전반의 기능 개선을 지속적으로 수행하며 운영 효율을 높였습니다.",
-    techStack: "React, TypeScript, Redux, React Query, Zustand, Tailwind CSS",
-    highlights: [
-      "결제·쿠폰 등 핵심 기능 유지보수와 구조 개선으로 장애 발생 가능성을 낮췄습니다.",
-      "임직원 피드백을 반영한 어드민 UI/UX 개선으로 내부 운영 사용성을 향상했습니다.",
-      "공통 컴포넌트와 API 구조를 정비해 신규 기능 개발 소요 시간을 약 33% 단축했습니다.",
-    ],
-  },
-];
-
-const ResumeSection = ({
-  title,
-  first = false,
-  children,
-}: ResumeSectionProps) => {
+function ContactLinks({ full = false }: { full?: boolean }) {
   return (
-    <section className={first ? "" : "border-t border-brand-red pt-9"}>
-      <h1 className="text-3xl font-bold">
-        <AccentUnderline>{title}</AccentUnderline>
-      </h1>
-      <div className="mt-4 text-slate-700">{children}</div>
-    </section>
-  );
-};
+    <ul className={full ? 'contact-links' : 'quick-links'}>
+      {links.map(({ label, href, value }) => (
+        <li key={label}>
+          <a href={href}>
+            <strong>{label}</strong>
+            {full && <span>{value}</span>}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
-const App = () => {
+function SkillTags({ items }: { items?: string[] }) {
+  if (!items?.length) return null
+  return <ul className="tags">{items.map((item) => <li key={item}>{item}</li>)}</ul>
+}
+
+function ProjectCard({ project, highlighted, headingLevel: Heading }: { project: Project; highlighted: boolean; headingLevel: 'h2' }) {
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-8 sm:px-8 sm:py-12 lg:px-10">
-      <div className="space-y-8">
-        <ResumeSection first>
-          <h1 className="text-3xl font-black leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-[3.15rem]">
-            안녕하세요,
-            <br />
-            저는 <AccentUnderline>프론트엔드 개발자</AccentUnderline>
-            <br />
-            <AccentUnderline>좌민경</AccentUnderline>입니다.
-          </h1>
-        </ResumeSection>
+    <article className={highlighted ? 'card-wrap highlighted' : 'card-wrap'}>
+      <div className="project-card" onPointerMove={moveCard} onPointerLeave={resetCard} onPointerCancel={resetCard}>
+        <ProjectVisual id={project.id} />
+        <div className="card-body">
+          <p className="eyebrow">{project.category}</p>
+          <Heading><a className="stretched-link" href={`#/projects/${project.id}`}>{project.title}</a></Heading>
+          <p>{project.summary}</p>
+          <SkillTags items={project.tech} />
+          <span className="card-arrow" aria-hidden="true">↗</span>
+        </div>
+      </div>
+    </article>
+  )
+}
 
-        <ResumeSection title="About Me">
-          <div className="space-y-3 text-[15px] leading-7 text-slate-700 sm:text-base sm:leading-8">
-            <p>
-              4년 차 프론트엔드 개발자로, React/TypeScript 기반 대규모 학습
-              서비스의 신규 기능 개발과 글로벌 서비스 런칭을 경험했습니다.
-            </p>
-            <p>
-              글로벌 서비스 오픈 이후 Sentry·Google Analytics·Firebase
-              Crashlytics 기반 모니터링을 통해 장애를 조기에 감지하고, 접근
-              불가능한 파일 참조 등 런타임 에러 원인을 분석·수정하여 치명적 에러
-              발생 빈도를 약 20% 감소시키며 핵심 사용자 여정의 안정성을
-              개선했습니다.
-            </p>
-            <p>
-              또한 결제·배송 등 비즈니스 핵심 기능을 고도화하여 결제 오류 및 CS
-              발생 건수를 월 30건 감소시키며 서비스 성장을 지원했습니다.
-            </p>
-          </div>
-        </ResumeSection>
+function ExperienceList() {
+  return <ul className="experience-list">{experience.map((item) => <li key={item}>{item}</li>)}</ul>
+}
 
-        <ResumeSection title="Skills">
-          <div className="space-y-5">
-            {skillGroups.map((group) => (
-              <article key={group.title}>
-                <h3 className="text-lg font-bold text-slate-900">
-                  <AccentUnderline color="cyan">{group.title}</AccentUnderline>
-                </h3>
-                <ul className="mt-1.5 space-y-0.5 text-[15px] leading-6 text-slate-700 sm:text-base sm:leading-7">
-                  {group.items.map((item) => (
-                    <li key={item} className="pl-4 -indent-4">
-                      - {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </ResumeSection>
+function usesSkill(project: Project, skill?: string) {
+  return project.tech?.some((item) => item === skill || (skill === 'React' && item === 'React 19'))
+}
 
-        <ResumeSection title="Work Experience">
-          <div className="space-y-6">
-            <article className="space-y-2.5">
-              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                <h3 className="text-lg font-bold text-slate-900">단비교육</h3>
-                <p className="text-sm font-semibold text-brand-cyan">
-                  2022.05 - 재직 중 (3년 10개월)
-                </p>
+function Showcase({ matches }: { matches: Project[] }) {
+  const slides = [profile.name, ...projects.map(({ title }) => title), pocamera.title]
+  const [active, setActive] = useState(0)
+
+  function select(index: number) {
+    setActive(Math.max(0, Math.min(slides.length - 1, index)))
+  }
+
+  return (
+    <section
+      className="showcase"
+      id="top"
+      tabIndex={-1}
+      aria-label="소개와 대표 프로젝트"
+      onKeyDown={(event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+        event.preventDefault()
+        const next = Math.max(0, Math.min(slides.length - 1, active + (event.key === 'ArrowRight' ? 1 : -1)))
+        select(next)
+        document.getElementById(`slide-control-${next}`)?.focus()
+      }}
+    >
+      <div className="showcase-pager" aria-label="포스터 선택">
+        {slides.map((title, index) => (
+          <button
+            id={`slide-control-${index}`}
+            key={title}
+            type="button"
+            aria-label={title}
+            aria-current={active === index ? 'true' : undefined}
+            aria-controls={`slide-${index}`}
+            onClick={() => select(index)}
+          ><span /></button>
+        ))}
+      </div>
+      <div className="showcase-window">
+        <div className="showcase-track" style={{ '--slide-index': active } as React.CSSProperties}>
+          <div className="showcase-slide" id="slide-0" inert={active !== 0}>
+            <div className="intro-poster">
+              <div className="poster-graphic" aria-hidden="true"><i /><i /><i /></div>
+              <div className="poster-copy">
+                <h1>{profile.name}<span className="accent">.</span><span className="poster-role">{profile.role}</span></h1>
+                <p className="intro">{profile.introduction}</p>
+                <p className="hero-meta">프론트엔드 경력 <strong>{careerDuration()}</strong></p>
+                <SkillTags items={profile.primarySkills} />
+                <ContactLinks />
+                <button className="work-cta" type="button" onClick={() => {
+                  select(1)
+                  document.getElementById('slide-control-1')?.focus()
+                }}>대표 프로젝트 보기 <span aria-hidden="true">→</span></button>
               </div>
-              <p className="text-sm font-semibold text-slate-500">
-                Frontend Developer · 정규직
-              </p>
-              <p className="text-[15px] leading-6 text-slate-700 sm:text-base sm:leading-7">
-                국내 유료회원 최대 9만 명 규모 서비스와 사내 250명 이상이
-                사용하는 백오피스의 프론트엔드 개발을 담당하며, 글로벌 서비스
-                런칭 및 안정화까지 수행했습니다.
-              </p>
-            </article>
-
-            <div className="space-y-12 border-t border-slate-200 pt-6 sm:space-y-14">
-              {workProjects.map((project) => (
-                <ProjectItem key={project.title} project={project} />
-              ))}
             </div>
           </div>
-        </ResumeSection>
-
-        <ResumeSection title="Contact">
-          <ul className="space-y-2.5 text-[15px] leading-7 text-slate-700">
-            <li className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline">
-              <span className="inline-block min-w-16 font-bold text-slate-900">
-                Email
-              </span>
-              <span className="break-all">whk5817@gmail.com</span>
-            </li>
-            <li className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline">
-              <span className="inline-block min-w-16 font-bold text-slate-900">
-                GitHub
-              </span>
-              <span className="break-all">https://github.com/JMinkyoung</span>
-            </li>
-            <li className="flex flex-col gap-0.5 sm:flex-row sm:items-baseline">
-              <span className="inline-block min-w-16 font-bold text-slate-900">
-                Blog
-              </span>
-              <span className="break-all">https://velog.io/@jminkyoung</span>
-            </li>
-          </ul>
-        </ResumeSection>
+          {projects.map((project, index) => (
+            <div key={project.id} id={`slide-${index + 1}`} className="showcase-slide" inert={active !== index + 1}>
+              <ProjectCard project={project} highlighted={matches.includes(project)} headingLevel="h2" />
+            </div>
+          ))}
+          <div className="showcase-slide" id="slide-4" inert={active !== 4}>
+            <article className="personal-card">
+              <div className="personal-art"><PhoneImage {...pocameraImages[0]} /></div>
+              <div className="personal-copy">
+                <p className="eyebrow">{pocamera.category}</p>
+                <h2><a className="stretched-link" href="#/projects/pocamera">{pocamera.title}</a></h2>
+                <p>{pocamera.summary} 직접 개발해 App Store에 출시했습니다.</p>
+                <span className="personal-cta" aria-hidden="true">프로젝트 보기 ↗</span>
+              </div>
+            </article>
+          </div>
+        </div>
       </div>
-      <p className="mt-4 text-center text-xs text-slate-400 sm:text-sm">
-        Copyright 2026. Jwa Minkyoung All rights reserved.
-      </p>
-    </main>
-  );
-};
+      <div className="showcase-caption">
+        <p aria-live="polite">{slides[active]}</p>
+        <div className="showcase-arrows">
+          <button type="button" aria-label="이전 포스터" disabled={active === 0} onClick={() => select(active - 1)}>←</button>
+          <button type="button" aria-label="다음 포스터" disabled={active === slides.length - 1} onClick={() => select(active + 1)}>→</button>
+        </div>
+      </div>
+    </section>
+  )
+}
 
-export default App;
+function Home() {
+  const [selectedSkill, setSelectedSkill] = useState<string>()
+  const matches = projects.filter((project) => usesSkill(project, selectedSkill))
+
+  return (
+    <>
+      <Showcase matches={matches} />
+      <section className="page-section work-index" id="work" tabIndex={-1} aria-labelledby="work-title">
+        <h2 id="work-title">대표 프로젝트</h2>
+        <ul>
+          {projects.map((project) => (
+            <li key={project.id} className={matches.includes(project) ? 'index-highlight' : undefined}>
+              <a href={`#/projects/${project.id}`}><span>{project.title}</span><span aria-hidden="true">↗</span></a>
+            </li>
+          ))}
+          <li><a href="#/projects/pocamera"><span>{pocamera.title}</span><span aria-hidden="true">↗</span></a></li>
+        </ul>
+      </section>
+      <section className="page-section compact" aria-labelledby="experience-title">
+        <p className="eyebrow">Additional Experience</p>
+        <h2 id="experience-title">추가 경력</h2>
+        <ExperienceList />
+      </section>
+
+      <section className="page-section compact" id="skills" tabIndex={-1} aria-labelledby="skills-title">
+        <p className="eyebrow">Skills</p>
+        <h2 id="skills-title">기술 스택</h2>
+        <dl className="skills-list">
+          {Object.entries(skills).map(([group, items]) => (
+            <div key={group}>
+              <dt>{group}</dt>
+              <dd>{items.map((item) => {
+                const used = projects.some((project) => usesSkill(project, item))
+                return used
+                  ? <button type="button" key={item} aria-pressed={selectedSkill === item} onClick={() => setSelectedSkill(selectedSkill === item ? undefined : item)}>{item}</button>
+                  : <span key={item}>{item}</span>
+              })}</dd>
+            </div>
+          ))}
+        </dl>
+        <p className="skill-result" role="status">
+          {selectedSkill && `${selectedSkill} 관련 프로젝트 ${matches.length}개`}
+        </p>
+        {selectedSkill && <a className="text-link" href="#work">강조된 프로젝트 보기 ↑</a>}
+      </section>
+
+      <section className="page-section contact" id="contact" tabIndex={-1} aria-labelledby="contact-title">
+        <p className="eyebrow">Contact</p>
+        <h2 id="contact-title">연락처</h2>
+        <ContactLinks full />
+      </section>
+    </>
+  )
+}
+
+function ProjectDetail({ project }: { project: Project }) {
+  const isPersonal = project.id === pocamera.id
+  const sections = [
+    ['프로젝트 개요', project.summary],
+    ['기간', project.period],
+    ['담당 역할', project.role],
+    ['기존 문제', project.problem],
+    ['제약 조건', project.constraints],
+    ['검토한 방법과 선택 이유', project.decision],
+    ['직접 구현한 내용', project.implementation],
+    ['결과와 검증 방식', project.outcome],
+    ['사용 기술', project.tech?.length ? <SkillTags items={project.tech} /> : undefined],
+    ['다시 진행한다면 개선할 점', project.improvements],
+  ] as const
+
+  return (
+    <article className="detail">
+      <a className="back-link" href="#work">← 프로젝트 목록</a>
+      <header className="detail-header">
+        <p className="eyebrow">{project.category}</p>
+        <h1>{project.title}<span className="accent">.</span></h1>
+      </header>
+      {!isPersonal && <ProjectVisual id={project.id} />}
+      <div className="detail-body">
+        {sections.map(([heading, content]) => content && (
+          <section key={heading} className="detail-section">
+            <h2>{heading}</h2>
+            {typeof content === 'string' ? <p>{content}</p> : Array.isArray(content) ? <ul>{content.map((item) => <li key={item}>{item}</li>)}</ul> : content}
+          </section>
+        ))}
+        {isPersonal && (
+          <section className="gallery">
+            <h2>앱 갤러리</h2>
+            <div className="gallery-grid">
+              {pocameraImages.map((image) => <figure key={image.file}><PhoneImage {...image} /><figcaption>{image.label}</figcaption></figure>)}
+            </div>
+            {pocamera.appStoreUrl && <a className="text-link" href={pocamera.appStoreUrl}>Pocamera App Store에서 보기 ↗</a>}
+          </section>
+        )}
+      </div>
+    </article>
+  )
+}
+
+function Resume() {
+  return (
+    <article className="detail resume">
+      <a className="back-link" href="#top">← 포트폴리오</a>
+      <header className="detail-header">
+        <p className="eyebrow">이력서</p>
+        <h1>{profile.name}</h1>
+        <p>{profile.role} · {careerDuration()}</p>
+        <p>{profile.introduction}</p>
+        <button className="print-button" onClick={() => window.print()}>이력서 인쇄 · PDF 저장</button>
+      </header>
+      <ContactLinks />
+      <section className="detail-section">
+        <h2>경력</h2>
+        <p><strong>{profile.employment.company}</strong> · {profile.employment.start.replace('-', '.')} – 재직 중</p>
+        {projects.map((project) => (
+          <section key={project.id}>
+            <h3><a href={`#/projects/${project.id}`}>{project.title}</a></h3>
+            {project.period && <p>{project.period}</p>}
+            <p>{project.summary}</p>
+          </section>
+        ))}
+        <ExperienceList />
+      </section>
+      <section className="detail-section">
+        <h2>개인 프로젝트</h2>
+        <h3><a href="#/projects/pocamera">{pocamera.title}</a></h3>
+        <p>{pocamera.summary} {pocamera.outcome?.join(' ')}</p>
+      </section>
+      <section className="detail-section">
+        <h2>기술</h2>
+        <SkillTags items={Object.values(skills).flat()} />
+      </section>
+    </article>
+  )
+}
+
+function App() {
+  const [hash, setHash] = useState(window.location.hash)
+  const [section, setSection] = useState('top')
+  const project = [...projects, pocamera].find(({ id }) => hash === `#/projects/${id}`)
+  const resume = hash === '#/resume'
+  const missing = hash.startsWith('#/') && !resume && !project
+  const isHome = !project && !resume && !missing
+
+  useEffect(() => {
+    const update = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', update)
+    return () => window.removeEventListener('hashchange', update)
+  }, [])
+
+  useEffect(() => {
+    document.title = project ? `${project.title} | ${profile.name}` : `${profile.name} | ${resume ? '이력서' : '프론트엔드 포트폴리오'}`
+    const anchor = isHome && navItems.find(({ id }) => `#${id}` === hash)
+    const target = document.getElementById(anchor ? anchor.id : 'main-content')
+    if (hash) {
+      target?.focus({ preventScroll: true })
+      target?.scrollIntoView()
+    }
+  }, [hash, isHome, project, resume])
+
+  useEffect(() => {
+    if (!isHome) return
+    function updateSection() {
+      const current = navItems.filter(({ id }) => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 140).at(-1)
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      setSection(atBottom ? 'contact' : current?.id ?? 'top')
+    }
+    updateSection()
+    window.addEventListener('scroll', updateSection, { passive: true })
+    window.addEventListener('resize', updateSection)
+    return () => {
+      window.removeEventListener('scroll', updateSection)
+      window.removeEventListener('resize', updateSection)
+    }
+  }, [isHome])
+
+  return (
+    <>
+      <a className="skip-link" href="#main-content" onClick={(event) => {
+        event.preventDefault()
+        document.getElementById('main-content')?.focus()
+      }}>본문으로 건너뛰기</a>
+      {!isHome && <header className="masthead">
+        <a className="brand" href="#top"><span className="brand-mark" aria-hidden="true">민</span>{profile.name}</a>
+        <a className="header-resume" href={links[0].href}>이력서 <span aria-hidden="true">↗</span></a>
+      </header>}
+      <main id="main-content" className={isHome ? 'home-main' : undefined} tabIndex={-1}>
+        {project ? <ProjectDetail project={project} /> : resume ? <Resume /> : missing ? (
+          <div className="detail"><h1>페이지를 찾을 수 없습니다</h1><a className="back-link" href="#work">← 프로젝트 목록</a></div>
+        ) : <Home />}
+      </main>
+      <footer className="footer">{profile.name} · {profile.role}</footer>
+      <nav className="dock" aria-label="주요 메뉴">
+        {navItems.map(({ id, label, icon }) => (
+          <a key={id} href={`#${id}`} aria-current={isHome && section === id ? 'location' : project && id === 'work' ? 'true' : undefined}>
+            <span aria-hidden="true">{icon}</span>{label}
+          </a>
+        ))}
+      </nav>
+    </>
+  )
+}
+
+export default App
