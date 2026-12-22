@@ -1,3 +1,12 @@
+export type DiffLine = { kind: 'add' | 'del' | 'ctx'; text: string }
+
+// headline 은 홈 카드의 핵심 한 줄(*강조* 는 포인트 색, \n 은 줄바꿈),
+// diff 는 상세 페이지 decision.md 에 쓰는 '바꾸기 전(-) / 바꾼 뒤(+)' 로, 프로젝트 정보에 적힌 사실만 정리한 것이다.
+export type ProjectSheet = {
+  headline: string
+  diff: DiffLine[]
+}
+
 export type Project = {
   id: string
   title: string
@@ -12,6 +21,7 @@ export type Project = {
   outcome?: string[]
   tech?: string[]
   improvements?: string
+  sheet?: ProjectSheet
 }
 
 export const projects: Project[] = [
@@ -30,6 +40,16 @@ export const projects: Project[] = [
     ],
     outcome: ['콘텐츠 분리 작업을 사내에서 수행할 수 있게 됐습니다.', '체크섬 비교 결과를 릴리스 PR에 정리해 배포 대상 파일을 확인할 수 있게 했습니다.'],
     tech: ['React', 'TypeScript', 'Automation', 'Claude Code'],
+    sheet: {
+      headline: '*외주* 작업을\n*사내 도구*로',
+      diff: [
+        { kind: 'del', text: '콘텐츠 분리: 외부 업체에 의뢰' },
+        { kind: 'add', text: '콘텐츠 분리: 사내 자동화 도구' },
+        { kind: 'add', text: '제작 · 편집: 신규 화면 3종' },
+        { kind: 'add', text: '릴리스 검증: 운영 파일 · 브랜치 체크섬 비교' },
+        { kind: 'add', text: '배포 대상 확인: 릴리스 PR에 정리' },
+      ],
+    },
   },
   {
     id: 'learning',
@@ -47,6 +67,15 @@ export const projects: Project[] = [
     ],
     outcome: ['단말 교체 시 기존 학습 완료 상태가 유지되도록 했습니다.', '스토어 심사를 거쳐 앱을 출시했습니다.'],
     tech: ['Flutter', 'Next.js', 'TypeScript', 'AWS Amplify'],
+    sheet: {
+      headline: '학습 이력의 기준을\n*날짜* → *학습 단위*로',
+      diff: [
+        { kind: 'del', text: '학습 이력 저장 기준: 날짜' },
+        { kind: 'add', text: '학습 이력 저장 기준: 학습 단위' },
+        { kind: 'add', text: '단말 교체 시: 서버 · 기기 기록 비교 후 병합' },
+        { kind: 'add', text: '결과: 기기를 바꿔도 완료 상태 유지' },
+      ],
+    },
   },
   {
     id: 'teacher',
@@ -61,6 +90,15 @@ export const projects: Project[] = [
       'TanStack Query로 서버 상태를 관리하고 세션과 소켓 연결 상태는 Zustand로 분리했습니다.',
     ],
     tech: ['React 19', 'TypeScript', 'Vite', 'TanStack Query', 'Zustand'],
+    sheet: {
+      headline: '*서버 상태*와\n*연결 상태*를 분리',
+      diff: [
+        { kind: 'add', text: '서버 상태: TanStack Query' },
+        { kind: 'add', text: '세션 · 소켓 연결 상태: Zustand' },
+        { kind: 'add', text: '기능: 회원 · 교사 · 조직 관리, 인증' },
+        { kind: 'add', text: '환경: React 19 · TypeScript · Vite' },
+      ],
+    },
   },
 ]
 
@@ -71,6 +109,14 @@ export const pocamera: Project & { appStoreUrl?: string } = {
   summary: '포토카드를 촬영 화면이나 앨범 사진 위에 합성하고 결과물을 저장할 수 있는 iOS 앱입니다.',
   role: '앱을 직접 개발했습니다.',
   outcome: ['App Store에 출시했습니다.'],
+  sheet: {
+    headline: '포토카드를\n*사진 위에* 합성',
+    diff: [
+      { kind: 'add', text: '합성: 촬영 화면 또는 앨범 사진 위에 포토카드' },
+      { kind: 'add', text: '저장: 합성한 결과물' },
+      { kind: 'add', text: '배포: App Store 출시' },
+    ],
+  },
 }
 
 export const pocameraImages = [
