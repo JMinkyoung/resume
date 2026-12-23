@@ -24,6 +24,7 @@ function Poster({ project }: { project: Project }) {
   return (
     <a href={`#/projects/${project.id}`} className="project poster-link" draggable={false}>
       <div>
+        {project.category && <span className="project-category">{project.category}</span>}
         <h2>
           {project.sheet?.headline.split('\n').map((line) => (
             <span className="line" key={line}>

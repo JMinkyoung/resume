@@ -11,6 +11,7 @@ export type Project = {
   id: string
   title: string
   summary: string
+  category?: string
   period?: string
   role?: string
   problem?: string
@@ -122,10 +123,19 @@ export const projects = [teacher, learning, content, backoffice]
 export const pocamera: Project & { appStoreUrl?: string } = {
   id: 'pocamera',
   title: 'Pocamera',
+  category: '개인 프로젝트',
   appStoreUrl: 'https://apps.apple.com/kr/app/포카메라/id6749476623',
-  summary: '포토카드를 촬영 화면이나 앨범 사진 위에 합성하고 결과물을 저장할 수 있는 iOS 앱입니다.',
-  role: '앱을 직접 개발했습니다.',
-  outcome: ['App Store에 출시했습니다.'],
+  summary: '좋아하는 포토카드를 카메라 화면이나 앨범 사진에 올려 포카 인증샷을 만들 수 있는 iPhone 앱입니다.',
+  role: '포토카드 등록부터 합성과 결과물 저장까지 직접 개발하고 App Store에 출시했습니다.',
+  problem: '포카 인증샷을 남길 때마다 실물 카드를 챙겨야 하고, 이미 찍어 둔 사진에는 촬영할 때 놓친 포토카드를 함께 담기 어렵습니다.',
+  decision: '촬영 전과 촬영 후 모두 사용할 수 있도록 실시간 카메라 모드와 앨범 사진 모드를 나눴습니다. 두 모드 모두 등록한 포토카드를 사진 위에 배치할 수 있습니다.',
+  implementation: [
+    '포토카드 등록·선택. 사용할 포토카드를 앱에 등록하고 합성할 카드를 선택할 수 있게 했습니다.',
+    '카메라 합성. 실시간 촬영 화면 위에서 포토카드의 위치와 크기를 조절하고, 구도를 확인한 상태에서 촬영할 수 있게 했습니다.',
+    '앨범 합성. 이미 찍어 둔 사진을 불러와 그 위에 포토카드를 배치하고 위치와 크기를 조절할 수 있게 했습니다.',
+    '결과물 저장. 카메라나 앨범에서 합성한 사진을 저장할 수 있게 했습니다.',
+  ],
+  outcome: ['iPhone용 앱으로 App Store에 출시했습니다.'],
   sheet: {
     headline: '포토카드를\n*사진 위에* 합성',
   },

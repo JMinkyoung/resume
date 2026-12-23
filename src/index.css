@@ -326,6 +326,15 @@ button:enabled:hover {
 .poster-link h2 {
   font-size: 5.4cqw;
 }
+.project-category {
+  display: inline-block;
+  color: var(--accent);
+  font-size: clamp(14px, 1.45cqw, 18px);
+  font-weight: 600;
+}
+.poster-link .project-category {
+  margin-bottom: 12px;
+}
 .period {
   display: block;
   margin-top: 10px;

@@ -27,6 +27,7 @@ function ProjectDetail({ project }: { project: Project }) {
       title: '개요',
       content: (
         <>
+          {project.category && <span className="project-category">{project.category}</span>}
           <h1>{project.title}</h1>
           <p className="lead">{project.summary}</p>
           {isPersonal && pocamera.appStoreUrl && (
@@ -92,7 +93,7 @@ function ProjectDetail({ project }: { project: Project }) {
         </>
       ),
     },
-    !!project.implementation?.length && { title: '구현', content: <List items={project.implementation} /> },
+    !!project.implementation?.length && { title: isPersonal ? '주요 기능' : '구현', content: <List items={project.implementation} /> },
     !!project.outcome?.length && { title: '결과', content: <List items={project.outcome} /> },
     !!project.tech?.length && {
       title: '사용 기술',
