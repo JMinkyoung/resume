@@ -80,6 +80,20 @@ export function Artwork({ id }: { id: string }) {
           <path stroke="white" strokeWidth="5" d="m307 160 13 13 25-28" />
         </>
       )}
+      {id === 'backoffice' && (
+        <>
+          {Array.from({ length: 5 }, (_, i) => (
+            <g key={i} transform={`translate(0 ${40 + i * 60})`}>
+              <rect x="32" y="-20" width="64" height="40" rx="5" />
+              <path d="M32 -8h64" />
+              <path className="connections" d={`M96 0 H154 L230 ${120 - i * 60} H280`} />
+            </g>
+          ))}
+          <path d="M255 144v-28a43 43 0 0 1 86 0v28" strokeWidth="9" />
+          <rect x="230" y="132" width="136" height="104" rx="10" fill="var(--accent)" stroke="none" />
+          <path d="m268 183 21 21 40-43" stroke="white" strokeWidth="7" />
+        </>
+      )}
       {id === 'teacher' && (
         <>
           <path className="connections" d="M200 88v72H70v68M200 160h130v68M200 160v68" />

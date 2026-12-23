@@ -4,6 +4,6 @@ export const skills = {
   UI: ['Tailwind CSS', 'Ant Design'],
   Mobile: ['Flutter'],
   Test: ['Vitest', 'Jest'],
-  Operation: ['AWS Amplify', 'Sentry'],
+  Operation: ['AWS Amplify'],
   Tools: ['Claude Code'],
 }

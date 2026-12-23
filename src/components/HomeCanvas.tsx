@@ -9,8 +9,8 @@ const frames = [
   { id: 'top', label: '소개' },
   ...[...projects, pocamera].map((project) => ({ id: project.id, label: project.title })),
   { id: 'resume', label: '이력서' },
-  { id: 'contact', label: '연락처' },
   { id: 'skills', label: '기술' },
+  { id: 'contact', label: '연락처' },
 ]
 
 function currentIndex() {
@@ -32,6 +32,7 @@ function Poster({ project }: { project: Project }) {
           ))}
         </h2>
         <p>{project.title}</p>
+        {project.period && <span className="period">{project.period}</span>}
       </div>
       <Artwork id={project.id} />
       <span className="open" aria-hidden="true">
@@ -297,6 +298,7 @@ export function HomeCanvas() {
         <em>.</em>
       </h1>
       <p>{profile.introduction}</p>
+      <span className="period">경력 {careerDuration()}</span>
       <div className="quick">
         {links.map((link) => (
           <a key={link.label} href={link.href}>
@@ -318,8 +320,8 @@ export function HomeCanvas() {
         ↗
       </span>
     </a>,
-    <Contact />,
     <Skills />,
+    <Contact />,
   ]
 
   return (

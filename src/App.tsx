@@ -29,6 +29,14 @@ function ProjectDetail({ project }: { project: Project }) {
         <>
           <h1>{project.title}</h1>
           <p className="lead">{project.summary}</p>
+          {isPersonal && pocamera.appStoreUrl && (
+            <p>
+              <a className="link" href={pocamera.appStoreUrl}>
+                Pocamera App Store에서 보기 ↗
+              </a>
+            </p>
+          )}
+
           {(project.period || project.role) && (
             <dl className="meta">
               {project.period && (
@@ -109,13 +117,6 @@ function ProjectDetail({ project }: { project: Project }) {
               </figure>
             ))}
           </div>
-          {pocamera.appStoreUrl && (
-            <p>
-              <a className="link" href={pocamera.appStoreUrl}>
-                Pocamera App Store에서 보기 ↗
-              </a>
-            </p>
-          )}
         </>
       ),
     },
@@ -143,6 +144,9 @@ function Resume() {
             {profile.role} · 경력 {careerDuration()}
           </p>
           <p>{profile.introduction}</p>
+          {profile.overview.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </>
       ),
     },
@@ -152,21 +156,37 @@ function Resume() {
         <>
           <h3>
             {profile.employment.company}{' '}
-            <span className="dim">{profile.employment.start.replace('-', '.')} – 재직 중</span>
+            <span className="dim">
+              {profile.employment.start.replace('-', '.')} – 재직 중 · {profile.employment.type}
+            </span>
           </h3>
-          {projects.map((project) => (
-            <div key={project.id} className="entry">
-              <h4>
-                <a className="link" href={`#/projects/${project.id}`}>
-                  {project.title}
-                </a>
-              </h4>
-              {project.period && <p className="dim">{project.period}</p>}
-              <p>{project.summary}</p>
+          {experience.map(({ id, title, period, items, expandable }) => (
+            <div key={title} className="entry">
+              {!expandable ? (
+                <>
+                  <h4>
+                    {id ? (
+                      <a className="link" href={`#/projects/${id}`}>
+                        {title}
+                      </a>
+                    ) : (
+                      title
+                    )}
+                  </h4>
+                  <p className="dim">{period}</p>
+                  <List items={items} />
+                </>
+              ) : (
+                <details>
+                  <summary>
+                    {title}
+                    <span className="dim">{period}</span>
+                  </summary>
+                  <List items={items} />
+                </details>
+              )}
             </div>
           ))}
-          <h4>추가 경력</h4>
-          <List items={experience} />
         </>
       ),
     },
@@ -182,7 +202,21 @@ function Resume() {
           <p>
             {pocamera.summary} {pocamera.outcome?.join(' ')}
           </p>
+          {pocamera.appStoreUrl && (
+            <a className="link" href={pocamera.appStoreUrl}>
+              App Store에서 보기 ↗
+            </a>
+          )}
         </div>
+      ),
+    },
+    {
+      title: '학력 및 어학',
+      content: (
+        <>
+          <p>{profile.education}</p>
+          <p>{profile.language}</p>
+        </>
       ),
     },
     {
@@ -221,9 +255,9 @@ function Resume() {
     <ReadingPage
       backHref="#resume"
       actions={
-        <button type="button" className="print" onClick={() => window.print()}>
-          PDF 저장
-        </button>
+        <a href={`${import.meta.env.BASE_URL}resume.pdf`} download="좌민경_프론트엔드_이력서.pdf">
+          PDF 다운로드 ↓
+        </a>
       }
       sections={sections}
     />

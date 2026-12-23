@@ -124,7 +124,7 @@ button:enabled:hover {
 .map {
   display: flex;
   position: relative;
-  width: min(352px, 100%);
+  width: min(396px, 100%);
   justify-self: center;
   align-self: end;
   margin: 20px 0 clamp(14px, 3svh, 40px);
@@ -150,7 +150,7 @@ button:enabled:hover {
   background: var(--accent);
 }
 .car {
-  width: 13%;
+  width: 11%;
   position: absolute;
   bottom: 18px;
   color: var(--accent);
@@ -325,6 +325,12 @@ button:enabled:hover {
 }
 .poster-link h2 {
   font-size: 5.4cqw;
+}
+.period {
+  display: block;
+  margin-top: 10px;
+  font: clamp(13px, 1.35cqw, 17px) var(--mono);
+  color: var(--muted);
 }
 .line {
   display: block;
@@ -540,6 +546,22 @@ html:has(.reading) {
 }
 .reading h4 {
   margin-top: 24px;
+}
+.entry .list {
+  margin-top: 12px;
+}
+.entry details {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.entry summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 19px;
+}
+.entry summary span {
+  display: block;
+  font-size: 16px;
 }
 .reading .lead {
   margin-top: 26px;
