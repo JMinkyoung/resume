@@ -1,4 +1,4 @@
-import { pocameraImages } from '../data/projects'
+import { pocameraCover } from '../data/projects'
 import { PhoneImage } from './PhoneImage'
 
 export function RacingCar() {
@@ -43,7 +43,7 @@ export function Artwork({ id }: { id: string }) {
     return (
       <div className="art pictures" aria-hidden="true">
         <div className="photo" />
-        <PhoneImage {...pocameraImages[0]} />
+        <PhoneImage {...pocameraCover} />
       </div>
     )
   return (

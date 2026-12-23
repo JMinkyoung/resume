@@ -141,11 +141,13 @@ export const pocamera: Project & { appStoreUrl?: string } = {
   },
 }
 
+export const pocameraCover = { label: '대표 포토카드와 보관함', file: 'home.webp' }
+
 export const pocameraImages = [
-  { label: '앱 아이콘 또는 시작 화면', file: 'launch.webp' },
-  { label: '포토카드 등록', file: 'register.webp' },
-  { label: '대표 포토카드 선택', file: 'select.webp' },
-  { label: '카메라 합성', file: 'camera.webp' },
-  { label: '앨범 이미지 합성', file: 'album.webp' },
-  { label: '완성 결과 또는 갤러리', file: 'result.webp' },
+  { label: '포토카드 합성 소개', file: 'launch.webp' },
+  { label: '포토카드 등록 안내', file: 'setup.webp' },
+  { label: '카메라·앨범 모드 안내', file: 'modes.webp' },
+  { label: '포토카드 위치·크기 조절 안내', file: 'adjust.webp' },
+  { label: '포토카드 등록 화면', file: 'register.webp' },
+  pocameraCover,
 ]
