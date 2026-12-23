@@ -18,7 +18,3 @@ GitHub Pages는 기존 GitHub Actions 워크플로에서 main 브랜치에 푸�
 - `src/data/projects.ts`에서 프로젝트 상세와 Pocamera 이미지 파일명, 선택적인 `appStoreUrl`, 프로젝트 요약(`sheet`: 홈 카드에 쓰는 핵심 한 줄 `headline`, 상세 페이지에 쓰는 전/후 비교 `diff`. diff 는 프로젝트 정보에 적힌 사실만 정리)을 관리합니다. 날짜나 검증 방식, 제약 조건, 개선점 등 확인이 필요한 항목은 자료를 확보한 뒤 추가합니다. 비어 있는 상세 항목은 화면에서 생략됩니다.
 - `src/data/experience.ts`, `src/data/skills.ts`, `src/data/links.ts`에서 추가 경력과 기술, 연락처를 관리합니다.
 - Pocamera 실화면은 `public/images/pocamera/`에 데이터에 등록된 파일명으로 추가합니다. 약 390 × 844 비율의 WebP를 권장합니다. 파일 추가 후 개발 서버를 재시작하거나 새로 빌드하면 카드와 갤러리에 반영됩니다.
-
-## Credits
-
-- 홈 미니맵의 F1 카 아이콘: [Skoll](https://game-icons.net/1x1/skoll/f1-car.html), game-icons.net, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). 여백을 잘라(viewBox 조정) 사용했습니다.
